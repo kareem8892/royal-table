@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المائدة الملكية</title>
+
+
+/>
+
+<style>
+
+/* =========================
+   إعدادات عامة
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================
+   الصفحة الرئيسية
+========================= */
+
+#homePage {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #252525 0%,
+            #0d0d0d 50%,
+            #050505 100%
+        );
+}
+
+.homeContent {
+    width: 100%;
+    max-width: 600px;
+}
+
+
+/* الشعار */
+
+.logo {
+    width: 280px;
+    max-width: 90%;
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto 20px;
+
+    object-fit: contain;
+}
+
+
+/* اسم المطعم */
+
+.restaurantName {
+    color: #e6b43c;
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+    font-weight: bold;
+}
+
+
+/* الجملة تحت الاسم */
+
+.restaurantDescription {
+    color: #ddd;
+
+    font-size: 18px;
+
+    margin-bottom: 35px;
+}
+
+
+/* زر المنيو */
+
+.menuButton {
+    background:
+        linear-gradient(
+            135deg,
+            #f1c75b,
+            #a66e0c
+        );
+
+    color: #111;
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 16px 65px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.menuButton:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   صفحة المنيو
+========================= */
+
+#menuPage {
+    display: none;
+
+    min-height: 100vh;
+
+    padding: 25px 15px 100px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #202020,
+            #080808 65%
+        );
+}
+
+
+/* رأس المنيو */
+
+.menuHeader {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.menuHeader .logo {
+    width: 160px;
+
+    margin-bottom: 10px;
+}
+
+.menuTitle {
+    color: #e6b43c;
+
+    font-size: 36px;
+
+    margin-top: 10px;
+}
+
+
+/* =========================
+   أقسام المنيو
+========================= */
+
+.category {
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin:
+        0 auto 30px;
+}
+
+.categoryTitle {
+    background: #14120d;
+
+    border:
+        1px solid #b9821c;
+
+    color: #e6b43c;
+
+    text-align: center;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    padding: 13px;
+
+    border-radius: 12px;
+
+    margin-bottom: 12px;
+}
+
+
+/* شبكة المنتجات */
+
+.productsGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(240px, 1fr)
+        );
+
+    gap: 12px;
+}
+
+
+/* المنتج */
+
+.product {
+    background: #111;
+
+    border:
+        1px solid #3b2a0e;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 85px;
+}
+
+
+/* اسم المنتج */
+
+.productName {
+    font-size: 17px;
+
+    color: white;
+
+    margin-bottom: 7px;
+}
+
+
+/* السعر */
+
+.productPrice {
+    color: #e6b43c;
+
+    font-weight: bold;
+
+    font-size: 17px;
+}
+
+
+/* زر إضافة للسلة */
+
+.addButton {
+    background: #e6b43c;
+
+    color: #111;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding:
+        10px 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.addButton:hover {
+    background: #f4cc67;
+}
+
+
+/* =========================
+   زر السلة
+========================= */
+
+.cartButton {
+    position: fixed;
+
+    right: 20px;
+
+    bottom: 20px;
+
+    z-index: 100;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1c75b,
+            #a66e0c
+        );
+
+    color: #111;
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding:
+        14px 22px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 20px #000;
+}
+
+.cartCount {
+    background: #c40000;
+
+    color: white;
+
+    border-radius: 50%;
+
+    padding:
+        3px 8px;
+
+    margin-right: 5px;
+}
+
+
+/* =========================
+   النوافذ المنبثقة
+========================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.85
+        );
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+
+/* صندوق النافذة */
+
+.modalBox {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #111;
+
+    border:
+        1px solid #d5a632;
+
+    border-radius: 18px;
+
+    padding: 25px;
+}
+
+
+/* زر الإغلاق */
+
+.closeButton {
+    position: absolute;
+
+    top: 12px;
+
+    left: 12px;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #333;
+
+    color: white;
+
+    font-size: 22px;
+}
+
+
+/* عنوان النافذة */
+
+.modalTitle {
+    text-align: center;
+
+    color: #e6b43c;
+
+    font-size: 27px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   السلة
+========================= */
+
+.cartItem {
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 0;
+
+    border-bottom:
+        1px solid #333;
+}
+
+.cartItemName {
+    font-size: 16px;
+}
+
+.cartItemPrice {
+    color: #e6b43c;
+
+    margin-top: 5px;
+}
+
+
+.quantityControls {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.quantityButton {
+    width: 30px;
+
+    height: 30px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: #e6b43c;
+
+    color: #111;
+
+    font-weight: bold;
+}
+
+
+.deleteButton {
+    background: #8d2222;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    padding:
+        7px 9px;
+}
+
+
+/* المجموع */
+
+.cartTotal {
+    text-align: center;
+
+    color: #e6b43c;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    padding: 20px 0;
+}
+
+
+/* زر تأكيد الطلب */
+
+.confirmButton,
+.sendButton {
+    width: 100%;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1c75b,
+            #a66e0c
+        );
+
+    color: #111;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* السلة الفارغة */
+
+.emptyCart {
+    text-align: center;
+
+    color: #aaa;
+
+    padding: 30px 10px;
+}
+
+
+/* =========================
+   نموذج الطلب
+========================= */
+
+.formGroup {
+    margin-bottom: 15px;
+}
+
+.formGroup label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #ddd;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border:
+        1px solid #444;
+
+    border-radius: 8px;
+
+    background: #1c1c1c;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: #e6b43c;
+}
+
+.formGroup textarea {
+    min-height: 90px;
+
+    resize: vertical;
+}
+
+
+/* =========================
+   رسالة تم الإضافة
+========================= */
+
+.toast {
+    position: fixed;
+
+    top: 20px;
+
+    left: 50%;
+
+    z-index: 500;
+
+    transform:
+        translate(
+            -50%,
+            -100px
+        );
+
+    background: #151515;
+
+    border:
+        1px solid #e6b43c;
+
+    border-radius: 10px;
+
+    padding:
+        14px 22px;
+
+    opacity: 0;
+
+    transition: 0.3s;
+
+    pointer-events: none;
+}
+
+.toast.show {
+    transform:
+        translate(
+            -50%,
+            0
+        );
+
+    opacity: 1;
+}
+
+.successIcon {
+    color: #42e878;
+
+    font-size: 22px;
+
+    margin-left: 5px;
+}
+
+
+/* =========================
+   الهاتف
+========================= */
+
+@media (max-width: 600px) {
+
+    .restaurantName {
+        font-size: 30px;
+    }
+
+    .restaurantDescription {
+        font-size: 16px;
+    }
+
+    .menuButton {
+        font-size: 20px;
+
+        padding:
+            14px 50px;
+    }
+
+    .menuTitle {
+        font-size: 30px;
+    }
+
+    .productsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .cartButton {
+        right: 12px;
+
+        bottom: 12px;
+    }
+
+    .product {
+        padding: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     الصفحة الرئيسية
+========================= -->
+
+<section id="homePage">
+
+    <div class="homeContent">
+
+        <!-- الشعار -->
+        <img
+            class="logo"
+            src="data:image/png;base64,ضع_هنا_كود_الشعار"
+            alt="شعار المائدة الملكية"
+        >
+
+        <h1 class="restaurantName">
+            المائدة الملكية
+        </h1>
+
+        <p class="restaurantDescription">
+            طعم يليق بالملوك 👑
+        </p>
+
+        <button
+            class="menuButton"
+            onclick="openMenu()"
+        >
+            المنيو 🍴
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     صفحة المنيو
+========================= -->
+
+<section id="menuPage">
+
+    <div class="menuHeader">
+
+        <!-- الشعار -->
+        <img
+            class="logo"
+            src="data:image/png;base64,ضع_هنا_كود_الشعار"
+            alt="شعار المائدة الملكية"
+        >
+
+        <h2 class="menuTitle">
+            المنيو 🍴
+        </h2>
+
+    </div>
+
+    <!-- سيتم وضع المنيو هنا بواسطة JavaScript -->
+    <div id="menuContainer"></div>
+
+</section>
+
+
+<!-- =========================
+     رسالة الإضافة للسلة
+========================= -->
+
+<div
+    id="toast"
+    class="toast"
+>
+    <span class="successIcon">✓</span>
+
+    تم إضافته للسلة
+</div>
+
+
+<!-- =========================
+     زر السلة
+========================= -->
+
+<button
+    class="cartButton"
+    onclick="openCart()"
+>
+
+    السلة 🗑️
+
+    <span
+        id="cartCount"
+        class="cartCount"
+    >
+        0
+    </span>
+
+</button>
+
+
+<!-- =========================
+     نافذة السلة
+========================= -->
+
+<div
+    id="cartModal"
+    class="modal"
+>
+
+    <div class="modalBox">
+
+        <button
+            class="closeButton"
+            onclick="closeCart()"
+        >
+            ×
+        </button>
+
+        <h2 class="modalTitle">
+            سلة الطلبات 🛒
+        </h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cartTotal">
+
+            المجموع:
+
+            <span id="cartTotal">
+                0
+            </span>
+
+            ₪
+
+        </div>
+
+        <button
+            class="confirmButton"
+            onclick="openOrderForm()"
+        >
+            تأكيد الطلب
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     نموذج معلومات الطلب
+========================= -->
+
+<div
+    id="orderModal"
+    class="modal"
+>
+
+    <div class="modalBox">
+
+        <button
+            class="closeButton"
+            onclick="closeOrderForm()"
+        >
+            ×
+        </button>
+
+        <h2 class="modalTitle">
+            معلومات الطلب 📦
+        </h2>
+
+        <form id="orderForm">
+
+            <div class="formGroup">
+
+                <label>
+                    الاسم *
+                </label>
+
+                <input
+                    id="customerName"
+                    type="text"
+                    required
+                >
+
+            </div>
+
+
+            <div class="formGroup">
+
+                <label>
+                    الرقم *
+                </label>
+
+                <input
+                    id="customerPhone"
+                    type="tel"
+                    required
+                >
+
+            </div>
+
+
+            <div class="formGroup">
+
+                <label>
+                    العنوان *
+                </label>
+
+                <input
+                    id="customerAddress"
+                    type="text"
+                    required
+                >
+
+            </div>
+
+
+            <div class="formGroup">
+
+                <label>
+                    وصف إضافي (اختياري)
+                </label>
+
+                <textarea
+                    id="customerNote"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="sendButton"
+            >
+                إرسال عبر واتساب 📱
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+
+/* =========================
+   رقم واتساب
+========================= */
+
+const WHATSAPP_NUMBER = "970597647668";
+
+
+/* =========================
+   بيانات المنيو
+========================= */
+
+const menuData = [
+
+    {
+        category: "البرغر 🍔",
+
+        items: [
+            ["برغر كلاسيك", 18],
+            ["تشيكن برغر", 20],
+            ["دبل برغر", 28],
+            ["برغر دجاج", 18],
+            ["زنجر برغر", 22],
+            ["برغر مشروم", 23],
+            ["برغر باربكيو", 24],
+            ["برغر مكسيكي", 24],
+            ["برغر سبايسي", 23],
+            ["دبل لحم وجبنة", 30]
+        ]
+    },
+
+
+    {
+        category: "البروستد 🍗",
+
+        items: [
+            ["2 قطعة", 18],
+            ["3 قطع", 22],
+            ["4 قطع", 28],
+            ["6 قطع", 38],
+            ["8 قطع", 49],
+            ["10 قطع", 58],
+            ["12 قطعة", 69],
+            ["وجبة أطفال", 18],
+            ["ستربس 5 قطع", 24],
+            ["ناجتس 10 قطع", 22]
+        ]
+    },
+
+
+    {
+        category: "الباستا 🍝",
+
+        items: [
+            ["الفريدو", 28],
+            ["بيستو", 28],
+            ["بولونيز", 30],
+            ["دجاج بالكريمة", 30],
+            ["سباغيتي", 26],
+            ["لازانيا", 32],
+            ["مكرونة بالخضار", 24],
+            ["باستا حارة", 29],
+            ["باستا مشروم", 28]
+        ]
+    },
+
+
+    {
+        category: "الشاورما والسندويشات 🌯",
+
+        items: [
+            ["شاورما دجاج صغير", 16],
+            ["شاورما دجاج كبير", 22],
+            ["شاورما لحم صغير", 20],
+            ["شاورما لحم كبير", 26],
+            ["سوبر سوري", 30],
+            ["زنجر", 20],
+            ["كرسبي دجاج", 20],
+            ["فاهيتا", 22],
+            ["فيلي ستيك", 25],
+            ["هوت دوغ", 15],
+            ["سجق", 18],
+            ["كبدة", 18],
+            ["شيش طاووق", 22],
+            ["كباب", 24],
+            ["حلومي مشوي", 18]
+        ]
+    },
+
+
+    {
+        category: "المقبلات 🍟",
+
+        items: [
+            ["بطاطا صغير", 8],
+            ["بطاطا كبير", 12],
+            ["ودجز", 14],
+            ["كيري فرايز", 16],
+            ["حلقات بصل", 14],
+            ["موزاريلا", 18],
+            ["تشيكن وينجز", 22],
+            ["تشيكن بوبس", 18],
+            ["بطاطا بالجبنة", 18],
+            ["بطاطا بالدجاج", 22],
+            ["مقبل", 10],
+            ["سبرينغ رول", 10],
+            ["ورق عنب", 15],
+            ["سمبوسك جبنة", 12],
+            ["سمبوسك لحمة", 14],
+            ["أصابع جبنة", 16],
+            ["ذرة بالكوب", 10],
+            ["سلطة كول سلو", 8],
+            ["حمص باللحمة", 10],
+            ["خبز بالجبنة", 12]
+        ]
+    },
+
+
+    {
+        category: "البيتزا 🍕",
+
+        items: [
+            ["مارغريتا", 29],
+            ["فطر", 29],
+            ["ذرة", 29],
+            ["تونة", 29],
+            ["بيبروني", 29],
+            ["دجاج", 29],
+            ["باربكيو", 29],
+            ["مكسيكية", 29],
+            ["سوبر سوبريم", 29],
+            ["أربع أجبان", 29],
+            ["سبانخ", 29],
+            ["نقانق", 32],
+            ["لحم", 35],
+            ["مشكلة", 40]
+        ]
+    },
+
+
+    {
+        category: "السلطات 🥗",
+
+        items: [
+            ["سلطة عربية", 12],
+            ["فتوش", 14],
+            ["تبولة", 14],
+            ["سيزر", 20],
+            ["يونانية", 18],
+            ["تونة", 20],
+            ["جرجير", 15],
+            ["ملفوف", 10],
+            ["خيار باللبن", 10],
+            ["موسمية", 12]
+        ]
+    },
+
+
+    {
+        category: "المشروبات 🥤",
+
+        items: [
+            ["مياه", 3],
+            ["كوكاكولا", 6],
+            ["سبرايت", 6],
+            ["فانتا", 6],
+            ["بيبسي", 6],
+            ["سفن أب", 6],
+            ["ميرندا", 6],
+            ["آيس تي", 8],
+            ["عصير برتقال", 10],
+            ["عصير مانجا", 10],
+            ["ليمون نعنع", 12],
+            ["ميلك شيك شوكولاتة", 16],
+            ["ميلك شيك فانيلا", 16],
+            ["ميلك شيك فراولة", 16],
+            ["قهوة", 8],
+            ["أمريكانو", 10],
+            ["كابتشينو", 12],
+            ["لاتيه", 12],
+            ["شاي", 5],
+            ["هوت شوكليت", 12]
+        ]
+    },
+
+
+    {
+        category: "الحلويات 🍰",
+
+        items: [
+            ["وافل", 20],
+            ["كريب نوتيلا", 20],
+            ["كريب لوتس", 22],
+            ["براونيز", 18],
+            ["تشيز كيك", 20],
+            ["سوفليه", 22],
+            ["آيس كريم", 12],
+            ["كوكيز", 10],
+            ["بان كيك", 18],
+            ["تشورو", 18]
+        ]
+    }
+
+];
+
+
+/* =========================
+   السلة
+========================= */
+
+let cart = [];
+
+
+/* =========================
+   عرض المنيو
+========================= */
+
+function renderMenu() {
+
+    const menuContainer =
+        document.getElementById("menuContainer");
+
+    menuContainer.innerHTML = "";
+
+
+    menuData.forEach(category => {
+
+        const categoryDiv =
+            document.createElement("div");
+
+        categoryDiv.className =
+            "category";
+
+
+        categoryDiv.innerHTML = `
+
+            <div class="categoryTitle">
+                ${category.category}
+            </div>
+
+            <div class="productsGrid"></div>
+
+        `;
+
+
+        const productsGrid =
+            categoryDiv.querySelector(
+                ".productsGrid"
+            );
+
+
+        category.items.forEach(item => {
+
+            const productName =
+                item[0];
+
+            const productPrice =
+                item[1];
+
+
+            const productDiv =
+                document.createElement("div");
+
+            productDiv.className =
+                "product";
+
+
+            productDiv.innerHTML = `
+
+                <div>
+
+                    <div class="productName">
+                        ${productName}
+                    </div>
+
+                    <div class="productPrice">
+                        ${productPrice} ₪
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="addButton"
+                    onclick='addToCart(
+                        ${JSON.stringify(productName)},
+                        ${productPrice}
+                    )'
+                >
+                    إضافة للسلة
+                </button>
+
+            `;
+
+
+            productsGrid.appendChild(
+                productDiv
+            );
+
+        });
+
+
+        menuContainer.appendChild(
+            categoryDiv
+        );
+
+    });
+
+}
+
+
+/* =========================
+   فتح صفحة المنيو
+========================= */
+
+function openMenu() {
+
+    document.getElementById(
+        "homePage"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "menuPage"
+    ).style.display = "block";
+
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+/* =========================
+   إضافة للسلة
+========================= */
+
+function addToCart(
+    name,
+    price
+) {
+
+    const existingItem =
+        cart.find(
+            item =>
+                item.name === name
+        );
+
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+
+            name: name,
+
+            price: price,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    updateCart();
+
+
+    showToast();
+
+}
+
+
+/* =========================
+   تحديث السلة
+========================= */
+
+function updateCart() {
+
+    const cartCount =
+        cart.reduce(
+            (total, item) =>
+                total + item.quantity,
+            0
+        );
+
+
+    document.getElementById(
+        "cartCount"
+    ).textContent =
+        cartCount;
+
+
+    renderCart();
+
+}
+
+
+/* =========================
+   عرض السلة
+========================= */
+
+function renderCart() {
+
+    const cartItems =
+        document.getElementById(
+            "cartItems"
+        );
+
+
+    const cartTotal =
+        document.getElementById(
+            "cartTotal"
+        );
+
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+
+            <div class="emptyCart">
+
+                السلة فارغة 🛒
+
+            </div>
+
+        `;
+
+
+        cartTotal.textContent =
+            "0";
+
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+    let html = "";
+
+
+    cart.forEach(
+        (item, index) => {
+
+            const itemTotal =
+                item.price *
+                item.quantity;
+
+
+            total +=
+                itemTotal;
+
+
+            html += `
+
+                <div class="cartItem">
+
+                    <div>
+
+                        <div class="cartItemName">
+                            ${item.name}
+                        </div>
+
+                        <div class="cartItemPrice">
+
+                            ${item.price} ₪
+
+                            ×
+
+                            ${item.quantity}
+
+                            =
+
+                            ${itemTotal} ₪
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quantityControls">
+
+                        <button
+                            class="quantityButton"
+                            onclick="
+                                changeQuantity(
+                                    ${index},
+                                    1
+                                )
+                            "
+                        >
+                            +
+                        </button>
+
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+
+                        <button
+                            class="quantityButton"
+                            onclick="
+                                changeQuantity(
+                                    ${index},
+                                    -1
+                                )
+                            "
+                        >
+                            −
+                        </button>
+
+
+                        <button
+                            class="deleteButton"
+                            onclick="
+                                removeFromCart(
+                                    ${index}
+                                )
+                            "
+                        >
+                            حذف
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    cartItems.innerHTML =
+        html;
+
+
+    cartTotal.textContent =
+        total;
+
+}
+
+
+/* =========================
+   تغيير الكمية
+========================= */
+
+function changeQuantity(
+    index,
+    amount
+) {
+
+    cart[index].quantity +=
+        amount;
+
+
+    if (
+        cart[index].quantity <= 0
+    ) {
+
+        cart.splice(
+            index,
+            1
+        );
+
+    }
+
+
+    updateCart();
+
+}
+
+
+/* =========================
+   حذف المنتج
+========================= */
+
+function removeFromCart(
+    index
+) {
+
+    cart.splice(
+        index,
+        1
+    );
+
+
+    updateCart();
+
+}
+
+
+/* =========================
+   فتح السلة
+========================= */
+
+function openCart() {
+
+    document
+        .getElementById(
+            "cartModal"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    renderCart();
+
+}
+
+
+/* =========================
+   إغلاق السلة
+========================= */
+
+function closeCart() {
+
+    document
+        .getElementById(
+            "cartModal"
+        )
+        .classList.remove(
+            "show"
+        );
+
+}
+
+
+/* =========================
+   رسالة تم الإضافة
+========================= */
+
+function showToast() {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        1800
+    );
+
+}
+
+
+/* تشغيل عرض المنيو */
+
+renderMenu();
+
+</script>
+<script>
+
+/* =========================
+   فتح نموذج الطلب
+========================= */
+
+function openOrderForm() {
+
+    if (cart.length === 0) {
+
+        alert(
+            "السلة فارغة، أضف طلبات أولاً 🛒"
+        );
+
+        return;
+
+    }
+
+    closeCart();
+
+    document
+        .getElementById("orderModal")
+        .classList.add("show");
+
+}
+
+
+/* =========================
+   إغلاق نموذج الطلب
+========================= */
+
+function closeOrderForm() {
+
+    document
+        .getElementById("orderModal")
+        .classList.remove("show");
+
+}
+
+
+/* =========================
+   إرسال الطلب إلى واتساب
+========================= */
+
+document
+    .getElementById("orderForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            /* معلومات الزبون */
+
+            const customerName =
+                document
+                .getElementById(
+                    "customerName"
+                )
+                .value
+                .trim();
+
+
+            const customerPhone =
+                document
+                .getElementById(
+                    "customerPhone"
+                )
+                .value
+                .trim();
+
+
+            const customerAddress =
+                document
+                .getElementById(
+                    "customerAddress"
+                )
+                .value
+                .trim();
+
+
+            const customerNote =
+                document
+                .getElementById(
+                    "customerNote"
+                )
+                .value
+                .trim();
+
+
+            /* حساب المجموع */
+
+            let total = 0;
+
+
+            /* تجهيز نص الطلب */
+
+            let message =
+                "🍽️ *طلب جديد - المائدة الملكية*"
+                + "\n\n";
+
+
+            message +=
+                "👤 الاسم: "
+                + customerName
+                + "\n";
+
+
+            message +=
+                "📞 الرقم: "
+                + customerPhone
+                + "\n";
+
+
+            message +=
+                "📍 العنوان: "
+                + customerAddress
+                + "\n";
+
+
+            if (customerNote !== "") {
+
+                message +=
+                    "📝 وصف إضافي: "
+                    + customerNote
+                    + "\n";
+
+            }
+
+
+            message +=
+                "\n━━━━━━━━━━━━━━\n";
+
+
+            message +=
+                "🛒 *الطلبات:*\n\n";
+
+
+            /* إضافة المنتجات */
+
+            cart.forEach(
+                function(item) {
+
+                    const itemTotal =
+                        item.price *
+                        item.quantity;
+
+
+                    total +=
+                        itemTotal;
+
+
+                    message +=
+                        "• "
+                        + item.name
+                        + " × "
+                        + item.quantity
+                        + " = "
+                        + itemTotal
+                        + " ₪\n";
+
+                }
+            );
+
+
+            /* المجموع النهائي */
+
+            message +=
+                "\n━━━━━━━━━━━━━━\n";
+
+
+            message +=
+                "💰 *المجموع: "
+                + total
+                + " ₪*";
+
+
+            /* تحويل النص لرابط واتساب */
+
+            const whatsappURL =
+                "https://wa.me/"
+                + WHATSAPP_NUMBER
+                + "?text="
+                + encodeURIComponent(
+                    message
+                );
+
+
+            /* فتح واتساب */
+
+            window.location.href =
+                whatsappURL;
+
+        }
+    );
+
+
+/* =========================
+   إغلاق النوافذ عند الضغط خارجها
+========================= */
+
+document
+    .getElementById("cartModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                this
+            ) {
+
+                closeCart();
+
+            }
+
+        }
+    );
+
+
+document
+    .getElementById("orderModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                this
+            ) {
+
+                closeOrderForm();
+
+            }
+
+        }
+    );
+
+
+</script>
+
+</body>
+
+</html>
